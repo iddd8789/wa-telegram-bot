@@ -10,6 +10,12 @@ http
   })
   .listen(port, () => console.log('[health] listening on ' + port));
 
+// Keeps the free instance awake so it does not spin down and lose the local files.
+const self = process.env.SELF_PING_URL || 'https://wa-telegram-bot-zkad.onrender.com/';
+setInterval(() => {
+  fetch(self).catch(() => {});
+}, 4 * 60 * 1000);
+
 import('./src/index.js').catch((err) => {
   console.error('[fatal] bot failed to start', err);
   process.exit(1);
