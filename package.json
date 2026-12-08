@@ -1,0 +1,19 @@
+{
+  "name": "wa-telegram-session-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0",
+    "telegraf": "^4.16.3"
+  }
+}
